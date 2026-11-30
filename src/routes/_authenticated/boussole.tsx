@@ -21,6 +21,10 @@ export const Route = createFileRoute("/_authenticated/boussole")({
     meta: [
       { title: "Boussole Étudiant-Entrepreneur — projets.re" },
       { name: "description", content: "Définir son projet de vie et son projet professionnel, partager ses besoins et être accompagné par l'Université de La Réunion." },
+      { property: "og:title", content: "Boussole Étudiant-Entrepreneur — projets.re" },
+      { property: "og:description", content: "Définir son projet de vie et son projet professionnel, partager ses besoins et être accompagné par l'Université de La Réunion." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -44,7 +48,7 @@ function Chips({ options, value, onToggle }: { options: readonly string[]; value
 }
 
 function CompassPage() {
-  useTranslation();
+  const { t } = useTranslation();
   const load = useServerFn(getMyCompass);
   const save = useServerFn(saveMyCompass);
   const qc = useQueryClient();
@@ -57,8 +61,8 @@ function CompassPage() {
 
   const mutation = useMutation({
     mutationFn: (data: Compass) => save({ data }),
-    onSuccess: () => { toast.success("Boussole enregistrée"); qc.invalidateQueries({ queryKey: ["my-compass"] }); },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Erreur"),
+    onSuccess: () => { toast.success(t("Boussole enregistrée")); qc.invalidateQueries({ queryKey: ["my-compass"] }); },
+    onError: (e) => toast.error(t(e instanceof Error ? e.message : "Erreur")),
   });
 
   const projects = query.data?.projects ?? [];
@@ -85,7 +89,7 @@ function CompassPage() {
           {steps.map((s, i) => (
             <li key={s.key} className={`flex items-center gap-2 rounded-lg border p-2 text-sm ${s.done ? "border-primary/40 bg-primary/10" : "border-border"}`}>
               <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs ${s.done ? "bg-primary text-primary-foreground" : "bg-muted"}`}>{s.done ? <Check className="size-3.5" /> : i + 1}</span>
-              <span className="min-w-0"><T>{s.label}</T></span>
+              <span className="min-w-0 break-words"><T>{s.label}</T></span>
             </li>
           ))}
         </ol>
@@ -96,12 +100,12 @@ function CompassPage() {
         <h2 className="font-serif text-2xl"><T>1. Mon projet de vie</T></h2>
         <p className="text-sm text-muted-foreground"><T>Quelle vie je veux construire à La Réunion ?</T></p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div><Label htmlFor="campus"><T>Campus</T></Label><Input id="campus" value={c.campus} onChange={(e) => set("campus", e.target.value)} placeholder="Moufia, Terre-Sainte, Le Tampon…" /></div>
+          <div><Label htmlFor="campus"><T>Campus</T></Label><Input id="campus" value={c.campus} onChange={(e) => set("campus", e.target.value)} placeholder={t("Moufia, Terre-Sainte, Le Tampon…")} /></div>
           <div><Label htmlFor="field"><T>Filière d'études</T></Label><Input id="field" value={c.study_field} onChange={(e) => set("study_field", e.target.value)} /></div>
         </div>
         <div className="mt-5"><Label><T>Mes valeurs moteurs</T></Label><div className="mt-2"><Chips options={LIFE_VALUES} value={c.life_values} onToggle={(v) => set("life_values", c.life_values.includes(v) ? c.life_values.filter((x) => x !== v) : [...c.life_values, v])} /></div></div>
         <div className="mt-5"><Label><T>Mon ancrage</T></Label><div className="mt-2"><Chips options={ANCHORINGS} value={[c.anchoring]} onToggle={one("anchoring")} /></div></div>
-        <div className="mt-5"><Label htmlFor="balance"><T>L'équilibre que je recherche</T></Label><Textarea id="balance" value={c.life_balance} onChange={(e) => set("life_balance", e.target.value)} placeholder="Temps libre, rémunération visée, contraintes d'études…" /></div>
+        <div className="mt-5"><Label htmlFor="balance"><T>L'équilibre que je recherche</T></Label><Textarea id="balance" value={c.life_balance} onChange={(e) => set("life_balance", e.target.value)} placeholder={t("Temps libre, rémunération visée, contraintes d'études…")} /></div>
         <div className="mt-5"><Label htmlFor="life"><T>Ma vie dans 5 ans</T></Label><Textarea id="life" value={c.life_vision} onChange={(e) => set("life_vision", e.target.value)} /></div>
       </section>
 
@@ -124,15 +128,15 @@ function CompassPage() {
           {c.needs.map((n, i) => (
             <li key={i} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-border p-3 text-sm">
               <span className="min-w-0"><span className="mr-2 rounded-full bg-muted px-2 py-0.5 text-xs"><T>{NEED_KINDS.find((k) => k.value === n.kind)?.label ?? n.kind}</T></span>{n.text}</span>
-              <button type="button" aria-label="Retirer" onClick={() => set("needs", c.needs.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-destructive"><X className="size-4" /></button>
+              <Button type="button" variant="ghost" size="icon" aria-label={t("Retirer")} onClick={() => set("needs", c.needs.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-destructive"><X className="size-4" /></Button>
             </li>
           ))}
         </ul>
         <div className="mt-3 grid gap-2 sm:grid-cols-[180px_minmax(0,1fr)_auto]">
-          <select aria-label="Type de besoin" value={needKind} onChange={(e) => setNeedKind(e.target.value as typeof needKind)} className="h-9 rounded-md border border-input bg-background px-2 text-sm">
-            {NEED_KINDS.map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}
+          <select aria-label={t("Type de besoin")} value={needKind} onChange={(e) => setNeedKind(e.target.value as typeof needKind)} className="h-9 rounded-md border border-input bg-background px-2 text-sm">
+            {NEED_KINDS.map((k) => <option key={k.value} value={k.value}>{t(k.label)}</option>)}
           </select>
-          <Input aria-label="Décrire le besoin" value={needText} onChange={(e) => setNeedText(e.target.value)} placeholder="Cherche étudiant·e en info pour un prototype mobile" />
+          <Input aria-label={t("Décrire le besoin")} value={needText} onChange={(e) => setNeedText(e.target.value)} placeholder={t("Cherche étudiant·e en info pour un prototype mobile")} />
           <Button type="button" variant="outline" disabled={needText.trim().length < 3}
             onClick={() => { set("needs", [...c.needs, { kind: needKind, text: needText.trim() }]); setNeedText(""); }}>
             <Plus className="size-4" /><T>Ajouter</T>

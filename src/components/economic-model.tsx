@@ -2,12 +2,13 @@ import { useState } from "react";
 import { Coins, HandHeart, Landmark, Scale, Sparkles, Users } from "lucide-react";
 import { T, useTranslation } from "@/components/language-provider";
 import { DEFAULT_COSTS, SOLIDARITY_SHARE, TIERS, simulate, type TierId } from "@/lib/economic-model";
+import { localeFormat } from "@/lib/i18n";
 
 const ICONS: Record<TierId, typeof Users> = { animateur: Users, accompagnateur: HandHeart, financeur: Landmark };
-const eur = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`;
 
 export function EconomicModel() {
-  useTranslation();
+  const { locale, t: translate } = useTranslation();
+  const eur = (n: number) => new Intl.NumberFormat(localeFormat(locale), { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
   const [counts, setCounts] = useState<Record<TierId, number>>({ animateur: 6, accompagnateur: 6, financeur: 6 });
   const [aiFiles, setAiFiles] = useState(1600);
   const r = simulate({ counts, aiFiles });
@@ -30,7 +31,7 @@ export function EconomicModel() {
               <ul className="mt-4 space-y-1.5 text-sm">
                 {t.features.map((f) => <li key={f}>• <T>{f}</T></li>)}
               </ul>
-              <p className="mt-auto pt-4 text-sm font-semibold text-primary"><Sparkles className="mr-1 inline size-4" />{t.aiCredits.toLocaleString("fr-FR")} <T>{"crédits IA inclus / an"}</T></p>
+              <p className="mt-auto pt-4 text-sm font-semibold text-primary"><Sparkles className="mr-1 inline size-4" />{t.aiCredits.toLocaleString(localeFormat(locale))} <T>{"crédits IA inclus / an"}</T></p>
             </div>
           );
         })}
@@ -56,20 +57,20 @@ export function EconomicModel() {
             {TIERS.map((t) => (
               <label key={t.id} className="block text-sm">
                 <span className="flex justify-between font-medium"><T>{t.name}</T><span>{counts[t.id]}</span></span>
-                <input type="range" min={0} max={20} value={counts[t.id]} aria-label={t.name}
+                <input type="range" min={0} max={20} value={counts[t.id]} aria-label={translate(t.name)}
                   onChange={(e) => setCounts((c) => ({ ...c, [t.id]: Number(e.target.value) }))} className="mt-2 w-full accent-primary" />
               </label>
             ))}
             <label className="block text-sm">
               <span className="flex justify-between font-medium"><T>{"Dossiers pré-instruits par l'IA / an"}</T><span>{aiFiles}</span></span>
-              <input type="range" min={0} max={5000} step={100} value={aiFiles} aria-label="Dossiers pré-instruits"
+              <input type="range" min={0} max={5000} step={100} value={aiFiles} aria-label={translate("Dossiers pré-instruits")}
                 onChange={(e) => setAiFiles(Number(e.target.value))} className="mt-2 w-full accent-primary" />
             </label>
           </div>
           <dl className="space-y-2 text-sm">
             <Row k="Cotisations" v={eur(r.membership)} />
             <Row k="Packs d'instruction IA" v={eur(r.packs)} />
-            <Row k={`Dont pot commun porteurs (${SOLIDARITY_SHARE * 100} %)`} v={eur(r.solidarity)} />
+            <Row k={translate("Dont pot commun porteurs ({0} %)", SOLIDARITY_SHARE * 100)} v={eur(r.solidarity)} />
             <Row k="Recettes annuelles" v={eur(r.revenue)} strong />
             <div className="border-t border-border pt-2" />
             <Row k="Hébergement et sauvegardes" v={eur(DEFAULT_COSTS.hosting)} />

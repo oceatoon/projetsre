@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { LANGUAGES, isLocale, localeFormat, translate } from "./i18n";
 import { opennessIndex } from "./reciprocity";
+import { compassProgress, emptyCompass, LIFE_VALUES, ANCHORINGS, NEED_KINDS } from "./compass";
 
 describe("language selection", () => {
   it("supports French, English, Italian and Spanish and rejects unknown languages", () => {
@@ -22,5 +23,20 @@ describe("language selection", () => {
     original.offers.forEach((offer) => translate(offer, "es"));
     assert.equal(JSON.stringify(original), before);
     assert.equal(opennessIndex(original), 100);
+  });
+  it("switching languages preserves student records and journey progress", () => {
+    const compass = {
+      ...emptyCompass(), life_values: ["Écologie"], anchoring: "Rester à La Réunion",
+      life_vision: "Construire une vie engagée sur mon île.",
+      needs: [{ kind: "mentor" as const, text: "My original need stays unchanged" }],
+    };
+    const before = JSON.stringify(compass);
+    const progress = compassProgress(compass, 1);
+    for (const locale of LANGUAGES) {
+      [...LIFE_VALUES, ...ANCHORINGS, ...NEED_KINDS.map((kind) => kind.label)].forEach((label) => translate(label, locale.code));
+      assert.equal(JSON.stringify(compass), before);
+      assert.deepEqual(compassProgress(compass, 1), progress);
+      assert.equal(compass.needs[0]?.kind, "mentor");
+    }
   });
 });

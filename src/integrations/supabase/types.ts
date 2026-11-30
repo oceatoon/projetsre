@@ -1139,6 +1139,63 @@ export type Database = {
         }
         Relationships: []
       }
+      student_compass: {
+        Row: {
+          anchoring: string
+          campus: string
+          created_at: string
+          life_balance: string
+          life_values: string[]
+          life_vision: string
+          needs: Json
+          pro_vision: string
+          shared_with_tutor: boolean
+          skills_offered: string
+          skills_to_learn: string
+          study_field: string
+          target_model: string
+          team_role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          anchoring?: string
+          campus?: string
+          created_at?: string
+          life_balance?: string
+          life_values?: string[]
+          life_vision?: string
+          needs?: Json
+          pro_vision?: string
+          shared_with_tutor?: boolean
+          skills_offered?: string
+          skills_to_learn?: string
+          study_field?: string
+          target_model?: string
+          team_role?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          anchoring?: string
+          campus?: string
+          created_at?: string
+          life_balance?: string
+          life_values?: string[]
+          life_vision?: string
+          needs?: Json
+          pro_vision?: string
+          shared_with_tutor?: boolean
+          skills_offered?: string
+          skills_to_learn?: string
+          study_field?: string
+          target_model?: string
+          team_role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       supports: {
         Row: {
           amount: number | null

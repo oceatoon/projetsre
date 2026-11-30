@@ -22,6 +22,7 @@ import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as TaoRouteImport } from './routes/tao'
 import { Route as TerritoireRouteImport } from './routes/territoire'
 import { Route as TrouverRouteImport } from './routes/trouver'
+import { Route as AuthenticatedBoussoleRouteImport } from './routes/_authenticated/boussole'
 import { Route as AuthenticatedMoiRouteImport } from './routes/_authenticated/moi'
 import { Route as AppelsIndexRouteImport } from './routes/appels.index'
 import { Route as AppelsSlugRouteImport } from './routes/appels.$slug'
@@ -98,6 +99,11 @@ const TrouverRoute = TrouverRouteImport.update({
   path: '/trouver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBoussoleRoute = AuthenticatedBoussoleRouteImport.update({
+  id: '/boussole',
+  path: '/boussole',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMoiRoute = AuthenticatedMoiRouteImport.update({
   id: '/moi',
   path: '/moi',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/boussole': typeof AuthenticatedBoussoleRoute
   '/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
   '/partenaires/$slug': typeof PartenairesSlugRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/boussole': typeof AuthenticatedBoussoleRoute
   '/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
   '/partenaires/$slug': typeof PartenairesSlugRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/_authenticated/boussole': typeof AuthenticatedBoussoleRoute
   '/_authenticated/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
   '/partenaires/$slug': typeof PartenairesSlugRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/boussole'
     | '/moi'
     | '/appels/$slug'
     | '/partenaires/$slug'
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/boussole'
     | '/moi'
     | '/appels/$slug'
     | '/partenaires/$slug'
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/_authenticated/boussole'
     | '/_authenticated/moi'
     | '/appels/$slug'
     | '/partenaires/$slug'
@@ -429,6 +441,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrouverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/boussole': {
+      id: '/_authenticated/boussole'
+      path: '/boussole'
+      fullPath: '/boussole'
+      preLoaderRoute: typeof AuthenticatedBoussoleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/moi': {
       id: '/_authenticated/moi'
       path: '/moi'
@@ -510,12 +529,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBoussoleRoute: typeof AuthenticatedBoussoleRoute
   AuthenticatedMoiRoute: typeof AuthenticatedMoiRoute
   AuthenticatedCampagnesIdRoute: typeof AuthenticatedCampagnesIdRoute
   AuthenticatedCampagnesNouvelleRoute: typeof AuthenticatedCampagnesNouvelleRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBoussoleRoute: AuthenticatedBoussoleRoute,
   AuthenticatedMoiRoute: AuthenticatedMoiRoute,
   AuthenticatedCampagnesIdRoute: AuthenticatedCampagnesIdRoute,
   AuthenticatedCampagnesNouvelleRoute: AuthenticatedCampagnesNouvelleRoute,

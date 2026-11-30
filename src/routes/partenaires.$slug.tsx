@@ -99,6 +99,28 @@ function PartnerPortal() {
       </section>
 
       <main className="mx-auto max-w-6xl px-4 py-12">
+        {partner.slug === "univ-reunion" && (
+          <section className="mb-12 rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
+            <h2 className="font-serif text-3xl"><T>Parcours Étudiant-Entrepreneur</T></h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground"><T>Cinq étapes pour passer d'une envie à un projet accompagné, jusqu'au jury de certification.</T></p>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-5">
+              {[
+                ["Projet de vie", "Valeurs, ancrage, équilibre"],
+                ["Projet professionnel", "Compétences, rôle, statut"],
+                ["Besoins partagés", "Associés, lieux, mentors"],
+                ["Projet(s) déposé(s)", "Une ou plusieurs idées"],
+                ["Accompagnement", "Tuteur, mentor, certification"],
+              ].map(([t, d], i) => (
+                <li key={t} className="rounded-xl border bg-background p-4">
+                  <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+                  <p className="mt-3 font-semibold"><T>{t}</T></p>
+                  <p className="mt-1 text-xs text-muted-foreground"><T>{d}</T></p>
+                </li>
+              ))}
+            </ol>
+            <Link to="/boussole" className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"><T>Commencer ma boussole</T></Link>
+          </section>
+        )}
         <h2 className="font-serif text-3xl"><T>Catalogue des projets</T></h2>
         {mine.length === 0 ? (
           <p className="mt-4 text-muted-foreground"><T>Aucun projet rattaché pour le moment.</T></p>

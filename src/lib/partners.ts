@@ -1,6 +1,7 @@
 import ademeLogo from "@/assets/partners/ademe.svg.asset.json";
 import departementLogo from "@/assets/partners/departement.png.asset.json";
 import regionLogo from "@/assets/partners/region-reunion.png.asset.json";
+import univLogo from "@/assets/partners/univ-reunion.svg.asset.json";
 import technopoleLogo from "@/assets/partners/technopole.png.asset.json";
 
 /** Partner portals: a branded lens over the shared projects.re commons. */
@@ -80,6 +81,20 @@ export const PARTNERS: Partner[] = [
     matchNames: ["Département de La Réunion"],
     themes: [],
     tags: ["Solidarité","Insertion","Jeunesse","Ruralité","Inclusion"],
+  },
+  {
+    slug: "univ-reunion",
+    logo: univLogo.url,
+    name: "Université de La Réunion",
+    short: "UR",
+    tagline: "Étudiants entrepreneurs : du projet de vie au projet qui change l'île",
+    intro: "Le parcours Étudiant-Entrepreneur de l'Université : définir son projet de vie et son projet professionnel, partager ses besoins, déposer un ou plusieurs projets et être accompagné jusqu'à la certification.",
+    accent: "oklch(0.36 0.11 255)",
+    accentForeground: "oklch(0.99 0 0)",
+    website: "https://www.univ-reunion.fr",
+    matchNames: ["Université de La Réunion", "PEPITE"],
+    themes: [],
+    tags: ["Entrepreneuriat étudiant","PEPITE","Recherche appliquée","Formation","Jeunesse"],
   },
 ];
 

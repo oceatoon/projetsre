@@ -227,6 +227,11 @@ function MyspacePage() {
         </form>
 
         <div className="grid gap-6">
+          <section className="rounded-xl border border-primary/30 bg-primary/5 p-6">
+            <h2 className="font-display text-xl"><T>{"Étudiant·e ? Votre boussole"}</T></h2>
+            <p className="mt-1 text-sm text-muted-foreground"><T>{"Projet de vie, projet pro, besoins et accompagnement par l'Université de La Réunion."}</T></p>
+            <Button asChild size="sm" className="mt-3"><Link to="/boussole"><T>{"Ouvrir ma boussole"}</T></Link></Button>
+          </section>
           <section className="rounded-xl border border-border bg-card p-6">
             <h2 className="font-display text-xl"><T>{"Mes projets"}</T></h2>
             <T>{loading ? (

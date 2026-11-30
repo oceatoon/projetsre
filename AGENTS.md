@@ -15,3 +15,4 @@
 - Partner portals are a branded filter over shared projects (config in src/lib/partners.ts), never separate copies of project data, so one fiche serves every cofunder.
 - Agenda: project events live in events (visibility public/private, owner-managed); partner events in partner_events, managed by partner_members (admin-assigned); src/lib/agenda.ts merges both so global, partner and project agendas share one filter.
 - Partner membership tiers, AI pack pricing and the budget simulator live in src/lib/economic-model.ts so the /territoire page and tests share one definition.
+- Student-entrepreneur compass lives in student_compass (private to the student; readable by univ-reunion partner_members only when shared_with_tutor); journey step rules in src/lib/compass.ts so UI and tests agree.

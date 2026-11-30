@@ -8,6 +8,7 @@ import {
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { EconomicModel } from "@/components/economic-model";
 
 export const Route = createFileRoute("/territoire")({
   head: () => ({
@@ -222,6 +223,8 @@ function TerritoryPage() {
 
         <p className="mt-4 text-sm text-muted-foreground"><T>{" Ces impacts se mesurent dans le temps : soutiens engagés, projets accélérés, financements ouverts, coopérations nées. "}</T></p>
       </section>
+
+      <EconomicModel />
 
       <div className="mt-16 rounded-xl border border-border bg-secondary p-8 text-center">
         <h2 className="font-display text-3xl"><T>{"Rejoindre le partenariat"}</T></h2>

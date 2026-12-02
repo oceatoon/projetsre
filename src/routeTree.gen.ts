@@ -15,6 +15,7 @@ import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as CitoyensRouteImport } from './routes/citoyens'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as DeposerRouteImport } from './routes/deposer'
+import { Route as DevenirPartenaireRouteImport } from './routes/devenir-partenaire'
 import { Route as EcouteRouteImport } from './routes/ecoute'
 import { Route as GouvernanceRouteImport } from './routes/gouvernance'
 import { Route as InstitutionsRouteImport } from './routes/institutions'
@@ -65,6 +66,11 @@ const ConnexionRoute = ConnexionRouteImport.update({
 const DeposerRoute = DeposerRouteImport.update({
   id: '/deposer',
   path: '/deposer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevenirPartenaireRoute = DevenirPartenaireRouteImport.update({
+  id: '/devenir-partenaire',
+  path: '/devenir-partenaire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EcouteRoute = EcouteRouteImport.update({
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/devenir-partenaire': typeof DevenirPartenaireRoute
   '/ecoute': typeof EcouteRoute
   '/gouvernance': typeof GouvernanceRoute
   '/institutions': typeof InstitutionsRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/devenir-partenaire': typeof DevenirPartenaireRoute
   '/ecoute': typeof EcouteRoute
   '/gouvernance': typeof GouvernanceRoute
   '/institutions': typeof InstitutionsRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/devenir-partenaire': typeof DevenirPartenaireRoute
   '/ecoute': typeof EcouteRoute
   '/gouvernance': typeof GouvernanceRoute
   '/institutions': typeof InstitutionsRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/devenir-partenaire'
     | '/ecoute'
     | '/gouvernance'
     | '/institutions'
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/devenir-partenaire'
     | '/ecoute'
     | '/gouvernance'
     | '/institutions'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/devenir-partenaire'
     | '/ecoute'
     | '/gouvernance'
     | '/institutions'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   CitoyensRoute: typeof CitoyensRoute
   ConnexionRoute: typeof ConnexionRoute
   DeposerRoute: typeof DeposerRoute
+  DevenirPartenaireRoute: typeof DevenirPartenaireRoute
   EcouteRoute: typeof EcouteRoute
   GouvernanceRoute: typeof GouvernanceRoute
   InstitutionsRoute: typeof InstitutionsRoute
@@ -429,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/deposer'
       fullPath: '/deposer'
       preLoaderRoute: typeof DeposerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devenir-partenaire': {
+      id: '/devenir-partenaire'
+      path: '/devenir-partenaire'
+      fullPath: '/devenir-partenaire'
+      preLoaderRoute: typeof DevenirPartenaireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ecoute': {
@@ -612,6 +632,7 @@ const rootRouteChildren: RootRouteChildren = {
   CitoyensRoute: CitoyensRoute,
   ConnexionRoute: ConnexionRoute,
   DeposerRoute: DeposerRoute,
+  DevenirPartenaireRoute: DevenirPartenaireRoute,
   EcouteRoute: EcouteRoute,
   GouvernanceRoute: GouvernanceRoute,
   InstitutionsRoute: InstitutionsRoute,

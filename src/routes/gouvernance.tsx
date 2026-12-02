@@ -125,7 +125,7 @@ function GouvernancePage() {
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild><Link to="/partenaires"><T>{"Devenir partenaire"}</T></Link></Button>
+            <Button asChild><Link to="/devenir-partenaire"><T>{"Devenir partenaire"}</T></Link></Button>
             <Button asChild variant="outline"><Link to="/territoire"><T>{"Simuler le budget"}</T></Link></Button>
           </div>
         </div>

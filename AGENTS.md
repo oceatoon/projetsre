@@ -17,3 +17,5 @@
 - Partner membership tiers, AI pack pricing and the budget simulator live in src/lib/economic-model.ts so the /territoire page and tests share one definition.
 - Student-entrepreneur compass lives in student_compass (private to the student; readable by univ-reunion partner_members only when shared_with_tutor); journey step rules in src/lib/compass.ts so UI and tests agree.
 - Explainer video catalogue lives in src/lib/videos.ts (videos as Lovable asset pointers, one entry per film with language versions) so /videos and the home strip share one list.
+
+- Partner membership requests live in partner_applications (anyone inserts, admins read) via /devenir-partenaire, priced from src/lib/economic-model.ts.

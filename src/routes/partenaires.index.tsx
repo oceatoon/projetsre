@@ -23,6 +23,9 @@ function PartnersIndex() {
       <p className="mt-4 max-w-2xl text-muted-foreground">
         <T>Chaque financeur dispose d'un portail à ses couleurs qui ne montre que ses projets, tout en restant relié au commun projets.re : une fiche déposée une fois, visible chez tous ses cofinanceurs.</T>
       </p>
+      <Link to="/devenir-partenaire" className="mt-6 inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+        <T>Devenir partenaire</T> →
+      </Link>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {PARTNERS.map((p) => (
           <Link key={p.slug} to="/partenaires/$slug" params={{ slug: p.slug }}

@@ -2,6 +2,7 @@ import { T, useTranslation } from "@/components/language-provider";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  PlayCircle,
   ArrowRight,
   Building2,
   FileText,
@@ -16,6 +17,7 @@ import { ProjectCard } from "@/components/project-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { euro } from "@/lib/domain";
+import { VIDEOS } from "@/lib/videos";
 import { callsQuery, projectsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/")({
@@ -150,6 +152,29 @@ function Home() {
           {featured.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-muted/40">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl"><T>{"Comprendre en vidéo"}</T></h2>
+              <p className="mt-2 text-muted-foreground"><T>{"Cinq films courts pour découvrir la plateforme, le territoire et sa gouvernance."}</T></p>
+            </div>
+            <Button asChild><Link to="/videos"><T>{"Voir toutes les vidéos"}</T><ArrowRight className="size-4" /></Link></Button>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {VIDEOS.map((v) => (
+              <li key={v.id}>
+                <Link to="/videos" hash={v.id} className="block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary">
+                  <PlayCircle className="size-6 text-primary" />
+                  <p className="mt-3 font-semibold"><T>{v.title}</T></p>
+                  <p className="mt-1 text-xs text-muted-foreground">{Object.keys(v.sources).map((l) => l.toUpperCase()).join(" · ")}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

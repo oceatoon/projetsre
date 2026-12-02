@@ -24,6 +24,7 @@ import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as TaoRouteImport } from './routes/tao'
 import { Route as TerritoireRouteImport } from './routes/territoire'
 import { Route as TrouverRouteImport } from './routes/trouver'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as AuthenticatedBoussoleRouteImport } from './routes/_authenticated/boussole'
 import { Route as AuthenticatedMoiRouteImport } from './routes/_authenticated/moi'
 import { Route as AppelsIndexRouteImport } from './routes/appels.index'
@@ -111,6 +112,11 @@ const TrouverRoute = TrouverRouteImport.update({
   path: '/trouver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedBoussoleRoute = AuthenticatedBoussoleRouteImport.update({
   id: '/boussole',
   path: '/boussole',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/videos': typeof VideosRoute
   '/boussole': typeof AuthenticatedBoussoleRoute
   '/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/videos': typeof VideosRoute
   '/boussole': typeof AuthenticatedBoussoleRoute
   '/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/tao': typeof TaoRoute
   '/territoire': typeof TerritoireRoute
   '/trouver': typeof TrouverRoute
+  '/videos': typeof VideosRoute
   '/_authenticated/boussole': typeof AuthenticatedBoussoleRoute
   '/_authenticated/moi': typeof AuthenticatedMoiRoute
   '/appels/$slug': typeof AppelsSlugRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/videos'
     | '/boussole'
     | '/moi'
     | '/appels/$slug'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/videos'
     | '/boussole'
     | '/moi'
     | '/appels/$slug'
@@ -334,6 +345,7 @@ export interface FileRouteTypes {
     | '/tao'
     | '/territoire'
     | '/trouver'
+    | '/videos'
     | '/_authenticated/boussole'
     | '/_authenticated/moi'
     | '/appels/$slug'
@@ -364,6 +376,7 @@ export interface RootRouteChildren {
   TaoRoute: typeof TaoRoute
   TerritoireRoute: typeof TerritoireRoute
   TrouverRoute: typeof TrouverRoute
+  VideosRoute: typeof VideosRoute
   AppelsSlugRoute: typeof AppelsSlugRoute
   PartenairesSlugRoute: typeof PartenairesSlugRoute
   ProfilHandleRoute: typeof ProfilHandleRoute
@@ -479,6 +492,13 @@ declare module '@tanstack/react-router' {
       path: '/trouver'
       fullPath: '/trouver'
       preLoaderRoute: typeof TrouverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/boussole': {
@@ -601,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
   TaoRoute: TaoRoute,
   TerritoireRoute: TerritoireRoute,
   TrouverRoute: TrouverRoute,
+  VideosRoute: VideosRoute,
   AppelsSlugRoute: AppelsSlugRoute,
   PartenairesSlugRoute: PartenairesSlugRoute,
   ProfilHandleRoute: ProfilHandleRoute,

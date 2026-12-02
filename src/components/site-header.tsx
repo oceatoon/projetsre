@@ -23,6 +23,7 @@ const LINKS = [
 
 const COMPRENDRE_LINKS = [
   { to: "/presentation", label: "Présenter" },
+  { to: "/videos", label: "Comprendre en vidéo" },
   { to: "/tao", label: "Le Tao : les principes universels" },
   { to: "/ecoute", label: "Manifeste : écoute vs appel à projets" },
   { to: "/gouvernance", label: "Gouvernance & commun territorial" },

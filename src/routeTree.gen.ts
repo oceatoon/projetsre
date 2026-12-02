@@ -15,6 +15,7 @@ import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as CitoyensRouteImport } from './routes/citoyens'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as DeposerRouteImport } from './routes/deposer'
+import { Route as EcouteRouteImport } from './routes/ecoute'
 import { Route as InstitutionsRouteImport } from './routes/institutions'
 import { Route as PorteursRouteImport } from './routes/porteurs'
 import { Route as PresentationRouteImport } from './routes/presentation'
@@ -62,6 +63,11 @@ const ConnexionRoute = ConnexionRouteImport.update({
 const DeposerRoute = DeposerRouteImport.update({
   id: '/deposer',
   path: '/deposer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcouteRoute = EcouteRouteImport.update({
+  id: '/ecoute',
+  path: '/ecoute',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstitutionsRoute = InstitutionsRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/ecoute': typeof EcouteRoute
   '/institutions': typeof InstitutionsRoute
   '/porteurs': typeof PorteursRoute
   '/presentation': typeof PresentationRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/ecoute': typeof EcouteRoute
   '/institutions': typeof InstitutionsRoute
   '/porteurs': typeof PorteursRoute
   '/presentation': typeof PresentationRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/citoyens': typeof CitoyensRoute
   '/connexion': typeof ConnexionRoute
   '/deposer': typeof DeposerRoute
+  '/ecoute': typeof EcouteRoute
   '/institutions': typeof InstitutionsRoute
   '/porteurs': typeof PorteursRoute
   '/presentation': typeof PresentationRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/ecoute'
     | '/institutions'
     | '/porteurs'
     | '/presentation'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/ecoute'
     | '/institutions'
     | '/porteurs'
     | '/presentation'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/citoyens'
     | '/connexion'
     | '/deposer'
+    | '/ecoute'
     | '/institutions'
     | '/porteurs'
     | '/presentation'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   CitoyensRoute: typeof CitoyensRoute
   ConnexionRoute: typeof ConnexionRoute
   DeposerRoute: typeof DeposerRoute
+  EcouteRoute: typeof EcouteRoute
   InstitutionsRoute: typeof InstitutionsRoute
   PorteursRoute: typeof PorteursRoute
   PresentationRoute: typeof PresentationRoute
@@ -390,6 +403,13 @@ declare module '@tanstack/react-router' {
       path: '/deposer'
       fullPath: '/deposer'
       preLoaderRoute: typeof DeposerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecoute': {
+      id: '/ecoute'
+      path: '/ecoute'
+      fullPath: '/ecoute'
+      preLoaderRoute: typeof EcouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/institutions': {
@@ -552,6 +572,7 @@ const rootRouteChildren: RootRouteChildren = {
   CitoyensRoute: CitoyensRoute,
   ConnexionRoute: ConnexionRoute,
   DeposerRoute: DeposerRoute,
+  EcouteRoute: EcouteRoute,
   InstitutionsRoute: InstitutionsRoute,
   PorteursRoute: PorteursRoute,
   PresentationRoute: PresentationRoute,

@@ -25,6 +25,7 @@ const COMPRENDRE_LINKS = [
   { to: "/presentation", label: "Présenter" },
   { to: "/tao", label: "Le Tao : les principes universels" },
   { to: "/ecoute", label: "Manifeste : écoute vs appel à projets" },
+  { to: "/gouvernance", label: "Gouvernance & commun territorial" },
   { to: "/porteurs", label: "Pour les porteurs" },
   { to: "/institutions", label: "Pour les institutions" },
   { to: "/partenaires", label: "Portails partenaires" },

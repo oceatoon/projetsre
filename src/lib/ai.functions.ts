@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { DRAFT_IMPACT_INSTRUCTIONS, projectDraftSchema } from "./project-draft";
 
 const MODEL = "google/gemini-3.8-flash";
 
@@ -63,25 +64,33 @@ export const draftProject = createServerFn({ method: "POST" })
     z.object({ pitch: z.string().trim().min(10).max(4000) }).parse(input),
   )
   .handler(async ({ data }) => {
-    const raw = await askAI(
-      `${CONTEXT} À partir d'une description libre, tu proposes une fiche projet structurée. Réponds uniquement en JSON avec les clés: name (string court), tagline (une phrase), description (3 à 5 paragraphes courts séparés par \\n\\n), value_added (2 phrases), needs_answered (2 phrases sur les besoins du territoire auxquels le projet répond), objectives (3 à 4 chaînes), commune (commune réunionnaise la plus probable ou chaîne vide), theme (une valeur parmi social, environnement, agriculture, numerique, culture, sport, economie), stage (idee, en_projet, en_developpement ou en_fonctionnement), need_types (2 à 4 valeurs parmi financement, cofinanceurs, benevoles, testeurs, avis, visibilite, etude, outils_collectifs), milestones (3 objets {title, description}), actions (3 chaînes), partners (3 chaînes: types de partenaires locaux pertinents).`,
-      data.pitch,
-    );
-    return parseJson(raw, {
-      name: "",
-      tagline: "",
-      description: "",
-      value_added: "",
-      needs_answered: "",
-      objectives: [] as string[],
-      commune: "",
-      theme: "social",
-      stage: "idee",
-      need_types: [] as string[],
-      milestones: [] as { title: string; description: string }[],
-      actions: [] as string[],
-      partners: [] as string[],
-    });
+    const { streamChatCompletion, GatewayError } = await import("@lovable.dev/ai-gateway");
+    let raw = "";
+    try {
+      const stream = await streamChatCompletion({
+        model: "google/gemini-3.8-flash",
+        messages: [
+          { role: "system", content: `${CONTEXT} À partir d'une description libre, tu proposes une fiche projet structurée. Réponds uniquement en JSON avec les clés: name (string court), tagline (une phrase), description (3 à 5 paragraphes courts séparés par \\n\\n), value_added (2 phrases), needs_answered (2 phrases sur les besoins du territoire auxquels le projet répond), objectives (3 à 4 chaînes), commune (commune réunionnaise la plus probable ou chaîne vide), theme (une valeur parmi social, environnement, agriculture, numerique, culture, sport, economie), stage (idee, en_projet, en_developpement ou en_fonctionnement), need_types (2 à 4 valeurs parmi financement, cofinanceurs, benevoles, testeurs, avis, visibilite, etude, outils_collectifs), milestones (3 objets {title, description}), actions (3 chaînes), partners (3 chaînes: types de partenaires locaux pertinents). ${DRAFT_IMPACT_INSTRUCTIONS}` },
+          { role: "user", content: data.pitch },
+        ],
+        response_format: { type: "json_object" },
+      });
+      for await (const event of stream) {
+        if ("choices" in event) {
+          for (const choice of event.choices) raw += choice.delta.content ?? "";
+        }
+      }
+    } catch (error) {
+      if (error instanceof GatewayError) {
+        console.error("Project draft AI failure", { code: error.code, ids: error.ids });
+        throw new Error("L'assistant est indisponible. Votre récit est conservé.");
+      }
+      throw error;
+    }
+    const cleaned = raw.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
+    const result = projectDraftSchema.safeParse(JSON.parse(cleaned));
+    if (!result.success) throw new Error("La proposition de l'assistant est incomplète. Votre récit est conservé.");
+    return result.data;
   });
 
 export const improveText = createServerFn({ method: "POST" })

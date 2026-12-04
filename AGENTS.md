@@ -19,3 +19,4 @@
 - Explainer video catalogue lives in src/lib/videos.ts (videos as Lovable asset pointers, one entry per film with language versions) so /videos and the home strip share one list.
 
 - Partner membership requests live in partner_applications (anyone inserts, admins read) via /devenir-partenaire, priced from src/lib/economic-model.ts.
+- Assisted deposits validate the fiche and all eight impact axes through project-draft.ts; merge suggestions by field while preserving manual edits, so AI estimates cannot overwrite owner input or masquerade as measured results.

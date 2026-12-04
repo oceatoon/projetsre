@@ -27,6 +27,7 @@ import { COMMUNES, NEED_TYPES, STAGES, THEMES } from "@/lib/domain";
 import { emptyRatings, IMPACT_AXES, type AxisRating } from "@/lib/impact";
 import { saveImpactDiagnostic } from "@/lib/impact.functions";
 import { ImpactRadar } from "@/components/impact-radar";
+import { mergeDraftImpact } from "@/lib/project-draft";
 
 export const Route = createFileRoute("/deposer")({
   head: () => ({
@@ -61,6 +62,7 @@ function DepositPage() {
   useTranslation();
   const saveImpact = useServerFn(saveImpactDiagnostic);
   const [ratings, setRatings] = useState<AxisRating[]>(emptyRatings());
+  const editedImpact = useRef(new Set<string>());
   const navigate = useNavigate();
   const draft = useServerFn(draftProject);
   const improve = useServerFn(improveText);
@@ -120,6 +122,7 @@ function DepositPage() {
           : [{ title: "", description: "", due_date: "" }],
       );
       setActions(result.actions.length ? result.actions : [""]);
+      setRatings((current) => mergeDraftImpact(current, result.impact, editedImpact.current));
       toast.success(translate("Première version rédigée : à vous de la corriger."));
       setStep(1);
     } catch {
@@ -535,7 +538,10 @@ function DepositPage() {
               {IMPACT_AXES.map((axis) => {
                 const row = ratings.find((r) => r.axis === axis.key);
                 if (!row) return null;
-                const patch = (fields: Partial<AxisRating>) => setRatings((current) => current.map((r) => (r.axis === axis.key ? { ...r, ...fields } : r)));
+                const patch = (fields: Partial<AxisRating>) => {
+                  for (const field of Object.keys(fields)) editedImpact.current.add(`${axis.key}.${field}`);
+                  setRatings((current) => current.map((r) => (r.axis === axis.key ? { ...r, ...fields } : r)));
+                };
                 return (
                   <div key={axis.key} className="space-y-3 py-4">
                     <div><p className="font-medium"><T>{axis.label}</T></p><p className="text-sm text-muted-foreground"><T>{axis.question}</T></p></div>
